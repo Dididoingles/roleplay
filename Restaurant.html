@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <link rel="icon" type="image/png" href="favicon1.png">
+    <title>Role-Play: English Conversation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #000000;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 12px;
+            background-image: url('wallpaper.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            transition: background-image 0.5s ease-in-out;
+    image-rendering: auto;
+        }
+
+        /* ===== SCROLLBAR - INVISIBLE BUT KEEP SCROLL ===== */
+        ::-webkit-scrollbar {
+            width: 0px;
+            height: 0px;
+            background: transparent;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: transparent;
+        }
+        /* Firefox */
+        * {
+            scrollbar-width: none;
+        }
+        /* IE/Edge */
+        * {
+            -ms-overflow-style: none;
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .app-container {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 16px;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            padding: 16px 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 1px solid #1a1a1a;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .header-icon {
+            width: 55px;
+            height: 55px;
+            padding: 10px;
+            color: #c20000;
+            background: rgba(194, 0, 0, 0.1);
+            border-radius: 30%;
+            flex-shrink: 0;
+        }
+
+        .header-title {
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            line-height: 1.2;
+        }
+
+        .header-subtitle {
+            color: #9ca3af;
+            font-size: 0.8rem;
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        /* ===== BACK BUTTON - REDUCED ===== */
+        .back-btn {
+            background: rgba(20, 20, 20, 0.6);
+            color: #9ca3af;
+            border: 1px solid rgba(26, 26, 26, 0.6);
+            padding: 4px 10px;
+            font-size: 0.6rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 20;
+            text-decoration: none;
+            backdrop-filter: blur(4px);
+        }
+
+        .back-btn i {
+            width: 12px;
+            height: 12px;
+        }
+
+        .back-btn:hover {
+            background: #c20000;
+            color: #ffffff;
+            border-color: #c20000;
+            transform: scale(1.05);
+            box-shadow: 0 4px 16px rgba(194, 0, 0, 0.2);
+        }
+
+        .back-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* ===== PROGRESS STEPS ===== */
+        .progress-section {
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .progress-steps {
+            display: flex;
+            gap: 8px;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            padding: 4px 0 12px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            position: relative;
+            z-index: 5;
+        }
+
+        .progress-steps::-webkit-scrollbar {
+            display: none;
+        }
+
+        .step {
+            background: #141414;
+            color: #9ca3af;
+            border: 1px solid #1a1a1a;
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            z-index: 5;
+            white-space: nowrap;
+        }
+
+        .step i {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+
+        .step:hover {
+            background: #1a1a1a;
+            color: #ffffff;
+            border-color: #c20000;
+            transform: scale(1.05);
+            z-index: 15;
+        }
+
+        .step:active {
+            transform: scale(0.95);
+        }
+
+        .step.active {
+            background: #c20000;
+            color: #ffffff;
+            border-color: #c20000;
+            box-shadow: 0 0 20px rgba(194, 0, 0, 0.3);
+            z-index: 10;
+        }
+
+        .step.completed {
+            background: #22c55e;
+            color: #ffffff;
+            border-color: #22c55e;
+        }
+
+        /* ===== WHATSAPP LINK ===== */
+        .whatsapp-container {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            margin-top: 12px;
+            position: relative;
+            z-index: 5;
+            padding: 4px 0;
+        }
+
+        .whatsapp-link {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #9ca3af;
+            border: 1px solid transparent;
+            border-radius: 30px;
+            padding: 6px 14px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .whatsapp-link:hover {
+            color: #ff4069;
+            border-color: rgba(255, 64, 129, 0.2);
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        /* ===== WAITER BUBBLE ===== */
+        .waiter-bubble {
+            background: #0a0a0a;
+            border: 1px solid #1a1a1a;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .waiter-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            color: #9ca3af;
+            font-weight: 600;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .waiter-header-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .waiter-header-left i {
+            color: #c20000;
+        }
+
+        .waiter-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .waiter-text {
+            font-size: 1rem;
+            color: #ffffff;
+            line-height: 1.5;
+        }
+
+        /* ===== STUDENT RESPONSE AREA ===== */
+        .student-response-area {
+            background: #0a0a0a;
+            border: 1px solid #1a1a1a;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .student-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            color: #c20000;
+            font-weight: 600;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .student-header i {
+            color: #c20000;
+        }
+
+        .target-line {
+            background: #141414;
+            padding: 14px 16px;
+            border-radius: 16px;
+            margin: 14px 0;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #ffffff;
+            border: 1px solid #1a1a1a;
+            word-break: break-word;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ===== MIC AREA ===== */
+        .mic-area {
+            background: #141414;
+            border: 1px solid #1a1a1a;
+            border-radius: 18px;
+            padding: 16px;
+            text-align: center;
+            margin: 14px 0;
+            transition: all 0.3s ease;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            font-family: 'Poppins', sans-serif;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-radius: 50px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Primary Button - Record */
+        .btn-primary {
+            background: #a10000;
+            color: #ffffff;
+            border: 2px solid #1a1a1a;
+            padding: 14px 28px;
+            font-size: 0.85rem;
+            width: 100%;
+            max-width: 280px;
+            margin: 0 auto;
+            box-shadow: 0 0 20px rgba(194, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: #c20000;
+            color: #ffffff;
+            border-color: #c20000;
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(194, 0, 0, 0.4), 0 0 60px rgba(194, 0, 0, 0.15);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.95);
+        }
+
+        .btn-primary.listening {
+            background: #c20000;
+            color: #ffffff;
+            border-color: #c20000;
+            box-shadow: 0 0 30px rgba(194, 0, 0, 0.4), 0 0 60px rgba(194, 0, 0, 0.15);
+            animation: pulseGlow 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(194, 0, 0, 0.3), 0 0 40px rgba(194, 0, 0, 0.1);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(194, 0, 0, 0.6), 0 0 80px rgba(194, 0, 0, 0.2);
+            }
+        }
+
+        /* Text Button */
+        .btn-text {
+            background: transparent;
+            color: #9ca3af;
+            padding: 6px 14px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            border: 1px solid #1a1a1a;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-text:hover {
+            background: #1a1a1a;
+            color: #ffffff;
+            border-color: #c20000;
+            transform: scale(1.05);
+        }
+
+        .btn-text:active {
+            transform: scale(0.95);
+        }
+
+        /* Icon Button */
+        .btn-icon {
+            background: transparent;
+            color: #9ca3af;
+            padding: 8px;
+            border-radius: 50%;
+            border: 1px solid transparent;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-icon:hover {
+            background: #141414;
+            color: #c20000;
+            border-color: #1a1a1a;
+            transform: scale(1.1);
+        }
+
+        .btn-icon:active {
+            transform: scale(0.9);
+        }
+
+        /* Next Button */
+        .btn-next {
+            background: #a00000;
+            color: #ffffff;
+            border: 1px solid #1a1a1a;
+            padding: 14px 24px;
+            font-size: 0.85rem;
+            width: 100%;
+            max-width: 100%;
+            margin-top: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-next:hover {
+            background: #c20000;
+            color: #ffffff;
+            border-color: #c20000;
+            transform: scale(1.02);
+            box-shadow: 0 4px 16px rgba(194, 0, 0, 0.2);
+        }
+
+        .btn-next:active {
+            transform: scale(0.98);
+        }
+
+        /* Restart Button */
+        .btn-restart {
+            background: #a30101;
+            color: #ffffff;
+            border: 1px solid #1a1a1a;
+            padding: 14px 24px;
+            font-size: 0.85rem;
+            width: 100%;
+            margin-top: 16px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-restart:hover {
+            background: #c90000;
+            color: #ffffff;
+            border-color: #c20000;
+            transform: scale(1.02);
+        }
+
+        .btn-restart:active {
+            transform: scale(0.98);
+        }
+
+        /* ===== TRANSCRIPT BOX ===== */
+        .transcript-box {
+            background: #0a0a0a;
+            border: 1px solid #1a1a1a;
+            border-radius: 14px;
+            padding: 12px 16px;
+            margin: 12px 0;
+            text-align: left;
+            word-break: break-word;
+        }
+
+        .transcript-box strong {
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #9ca3af;
+        }
+
+        .transcript-box strong i {
+            color: #c20000;
+        }
+
+        #userSpeech {
+            color: #ffffff;
+            margin-top: 4px;
+            font-size: 0.9rem;
+        }
+
+        /* ===== STATUS ===== */
+        .status {
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-top: 10px;
+        }
+
+        /* ===== SCORE BADGE ===== */
+        .score-badge {
+            background: #0a0a0a;
+            border: 1px solid #1a1a1a;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        .score-badge strong {
+            color: #9ca3af;
+            font-size: 0.85rem;
+        }
+
+        .percentage-small {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #c20000;
+            margin: 4px 0;
+        }
+
+        #feedbackMsg {
+            font-size: 0.75rem;
+            color: #9ca3af;
+        }
+
+        .micro-note {
+            font-size: 0.6rem;
+            color: #4b5563;
+            margin-top: 8px;
+            display: block;
+        }
+
+        /* ===== RESULT AREA ===== */
+        #resultArea {
+            display: none;
+        }
+
+        /* ===== FINAL REPORT ===== */
+        .final-report {
+            background: #0a0a0a;
+            border: 1px solid #1a1a1a;
+            border-radius: 20px;
+            padding: 24px;
+            margin-top: 20px;
+        }
+
+        .final-report h3 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            color: #ffffff;
+            font-size: 1.1rem;
+            flex-wrap: wrap;
+        }
+
+        .final-report h3 i {
+            color: #c20000;
+        }
+
+        .report-line {
+            padding: 12px 0;
+            border-bottom: 1px solid #1a1a1a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .report-line:last-child {
+            border-bottom: none;
+        }
+
+        .report-line > div:first-child {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .report-line strong {
+            color: #ffffff;
+            font-size: 0.85rem;
+        }
+
+        .report-line .report-translation {
+            font-size: 0.7rem;
+            color: #6b7280;
+        }
+
+        .report-score {
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+
+        .report-score.good {
+            background: #22c55e;
+            color: #ffffff;
+        }
+
+        .report-score.bad {
+            background: #c20000;
+            color: #ffffff;
+        }
+
+        .report-average {
+            background: #141414;
+            border: 1px solid #1a1a1a;
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .report-average strong {
+            color: #9ca3af;
+            font-size: 0.85rem;
+        }
+
+        .report-average .avg-score {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #c20000;
+        }
+
+        .report-average .avg-label {
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+
+        /* ===== HIDDEN ===== */
+        .hidden {
+            display: none !important;
+        }
+
+        /* ===== DIVIDER ===== */
+        hr {
+            margin: 16px 0;
+            border: none;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer-note {
+            font-size: 0.7rem;
+            color: #4b5563;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        /* ===== TOAST ===== */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: calc(100% - 32px);
+            max-width: 350px;
+        }
+
+        .toast {
+            background: #141414;
+            border: 1px solid #1a1a1a;
+            color: #ffffff;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideUp 0.3s ease forwards;
+        }
+
+        .toast i {
+            color: #c20000;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 640px) {
+            body {
+                padding: 8px;
+            }
+
+            .app-container {
+                padding: 8px;
+                overflow-x: hidden;
+            }
+
+            .header {
+                padding: 12px 0 16px;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+            .header-title {
+                font-size: 1.2rem;
+            }
+
+            .header-subtitle {
+                font-size: 0.7rem;
+            }
+
+            .header-icon {
+                width: 45px;
+                height: 45px;
+                padding: 10px;
+            }
+
+            .back-btn {
+                padding: 3px 8px;
+                font-size: 0.55rem;
+                z-index: 20;
+            }
+
+            .back-btn i {
+                width: 10px;
+                height: 10px;
+            }
+
+            .step {
+                padding: 6px 10px;
+                font-size: 0.6rem;
+                flex-shrink: 0;
+            }
+
+            .step i {
+                width: 12px;
+                height: 12px;
+            }
+
+            .progress-steps {
+                padding: 4px 0 12px;
+                gap: 6px;
+            }
+
+            .whatsapp-container {
+                margin-top: 8px;
+            }
+
+            .waiter-bubble,
+            .student-response-area {
+                padding: 16px;
+            }
+
+            .waiter-text {
+                font-size: 0.9rem;
+            }
+
+            .target-line {
+                font-size: 0.85rem;
+                padding: 12px 14px;
+            }
+
+            .btn-primary {
+                padding: 12px 20px;
+                font-size: 0.75rem;
+                max-width: 100%;
+            }
+
+            .final-report {
+                padding: 16px;
+            }
+
+            .report-line strong {
+                font-size: 0.75rem;
+            }
+
+            .report-score {
+                font-size: 0.7rem;
+                padding: 3px 10px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .header-title {
+                font-size: 1rem;
+            }
+
+            .header-subtitle {
+                font-size: 0.6rem;
+            }
+
+            .back-btn {
+                padding: 2px 6px;
+                font-size: 0.5rem;
+            }
+
+            .back-btn i {
+                width: 8px;
+                height: 8px;
+            }
+
+            .step {
+                font-size: 0.55rem;
+                padding: 4px 8px;
+            }
+
+            .waiter-text {
+                font-size: 0.8rem;
+            }
+
+            .target-line {
+                font-size: 0.75rem;
+                padding: 10px 12px;
+            }
+
+            .btn-primary {
+                font-size: 0.7rem;
+                padding: 10px 16px;
+            }
+        }
+
+        @media (min-width: 641px) and (max-width: 768px) {
+            .header-title {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .app-container {
+                padding: 24px;
+            }
+
+            .header {
+                padding: 24px 0 32px;
+            }
+
+            .header-title {
+                font-size: 1.8rem;
+            }
+
+            .header-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .progress-steps {
+                gap: 12px;
+            }
+
+            .step {
+                padding: 10px 20px;
+                font-size: 0.8rem;
+            }
+
+            .waiter-bubble,
+            .student-response-area {
+                padding: 24px;
+            }
+
+            .waiter-text {
+                font-size: 1.1rem;
+            }
+
+            .target-line {
+                font-size: 1rem;
+            }
+
+            .btn-primary {
+                max-width: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="header-left">
+                <i data-lucide="message-square" class="header-icon"></i>
+                <div>
+                    <h1 class="header-title">English Role-Play</h1>
+                    <p class="header-subtitle">At the Restaurant </p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="back-btn" onclick="window.history.back()">
+                    <i data-lucide="arrow-left"></i> Voltar
+                </button>
+            </div>
+        </header>
+
+        <!-- ===== PROGRESS ===== -->
+        <div class="progress-section">
+            <div class="progress-steps" id="progressSteps">
+                <button class="step active" onclick="switchLine(0)"><i data-lucide="mic"></i> 1</button>
+                <button class="step" onclick="switchLine(1)"><i data-lucide="mic"></i> 2</button>
+                <button class="step" onclick="switchLine(2)"><i data-lucide="mic"></i> 3</button>
+            </div>
+            <div class="whatsapp-container">
+                <a href="https://wa.me/5516993272278" target="_blank" class="whatsapp-link">
+                    <i data-lucide="message-circle"></i> Quero ser aluno da Di
+                </a>
+            </div>
+        </div>
+
+        <!-- ===== CONVERSATION ===== -->
+        <div id="conversationArea">
+            <!-- Waiter -->
+            <div class="waiter-bubble" id="waiterLine">
+                <div class="waiter-header">
+                    <div class="waiter-header-left">
+                        <i data-lucide="briefcase"></i> WAITER
+                    </div>
+                    <div class="waiter-actions">
+                        <button class="btn-icon" id="listenWaiterBtn" title="Ouvir frase">
+                            <i data-lucide="volume-2"></i>
+                        </button>
+                        <button class="btn-text" id="toggleTranslationWaiter">Ver tradução</button>
+                    </div>
+                </div>
+                <div class="waiter-text" id="waiterText">Welcome! How can I help you today?</div>
+            </div>
+
+            <!-- Student -->
+            <div class="student-response-area">
+                <div class="student-header">
+                    <span><i data-lucide="user"></i> YOUR RESPONSE</span>
+                    <button class="btn-text" id="toggleTranslationStudent">Ver tradução</button>
+                </div>
+
+                <div class="target-line">
+                    <button class="btn-icon" id="listenStudentBtn" title="Ouvir frase ideal" style="flex-shrink:0;">
+                        <i data-lucide="volume-2"></i>
+                    </button>
+                    <span id="targetLine">"I'd like a table for two, please."</span>
+                </div>
+
+                <div class="mic-area">
+                    <button class="btn btn-primary" id="startBtn">
+                        <i data-lucide="mic"></i> Record answer
+                    </button>
+
+                    <div class="transcript-box">
+                        <strong><i data-lucide="volume-2"></i> You said:</strong>
+                        <span id="userSpeech" style="display: block; margin-top: 4px;">—</span>
+                    </div>
+
+                    <div id="statusMsg" class="status">Tap the button and speak clearly.</div>
+                </div>
+
+                <div id="resultArea">
+                    <div class="score-badge">
+                        <strong>Accuracy</strong>
+                        <div id="scoreDisplay" class="percentage-small">0%</div>
+                        <div id="feedbackMsg"></div>
+                        <span class="micro-note">Nota: O motor de reconhecimento nativo pode apresentar variações devido a sotaques, ruídos locais ou hesitações na fala.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== NEXT ===== -->
+        <button class="btn-next" id="nextBtn" style="display: none;">
+            <i data-lucide="arrow-right"></i> Next
+        </button>
+
+        <!-- ===== FINAL REPORT ===== -->
+        <div id="finalReport" class="final-report hidden">
+            <h3><i data-lucide="file-text"></i> Conversation Summary</h3>
+            <div id="reportContent"></div>
+            <button class="btn-restart" id="restartBtn">
+                <i data-lucide="refresh-cw"></i> Practice Again
+            </button>
+        </div>
+
+        <!-- ===== FOOTER ===== -->
+        <hr>
+        <div class="footer-note">
+            <i data-lucide="info"></i> Desenvolvido por @dicarvalho.prof. 2026
+        </div>
+
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script>
+        // ========== CONVERSATION DATA ==========
+        const conversation = [{
+            waiterText: "Welcome! How can I help you today?",
+            waiterTranslation: "Bem-vindo! Como posso ajudá-lo hoje?",
+            studentTarget: "I'd like a table for two, please.",
+            studentTranslation: "Eu gostaria de uma mesa para dois, por favor.",
+            studentScore: null
+        }, {
+            waiterText: "Of course! Right this way.",
+            waiterTranslation: "Claro! Por aqui. Aqui estão seus cardápios.",
+            studentTarget: "Could I see the menu, please?",
+            studentTranslation: "Eu poderia ver o cardápio, por favor?",
+            studentScore: null
+        }, {
+            waiterText: "Certainly. Would you like to hear today's specials?",
+            waiterTranslation: "Com certeza. Gostaria de ouvir as especialidades de hoje?",
+            studentTarget: "Yes, please! And I'll have a glass of water.",
+            studentTranslation: "Sim, por favor! E vou querer um copo d'água.",
+            studentScore: null
+        }];
+
+        let currentLine = 0;
+        let isTranslationWaiterActive = false;
+        let isTranslationStudentActive = false;
+
+        // ===== TOAST =====
+        function showToast(message, iconName = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<i data-lucide="${iconName}"></i> <span>${message}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ===== SPEECH SYNTHESIS =====
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                window.speechSynthesis.speak(utterance);
+            } else {
+                showToast('Recurso de voz não suportado neste navegador.', 'alert-circle');
+            }
+        }
+
+        // ===== DOM REFS =====
+        const startBtn = document.getElementById('startBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const userSpeechSpan = document.getElementById('userSpeech');
+        const resultArea = document.getElementById('resultArea');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const feedbackMsg = document.getElementById('feedbackMsg');
+        const statusMsg = document.getElementById('statusMsg');
+        const targetLineSpan = document.getElementById('targetLine');
+        const waiterTextSpan = document.getElementById('waiterText');
+        const listenWaiterBtn = document.getElementById('listenWaiterBtn');
+        const listenStudentBtn = document.getElementById('listenStudentBtn');
+        const toggleTranslationWaiter = document.getElementById('toggleTranslationWaiter');
+        const toggleTranslationStudent = document.getElementById('toggleTranslationStudent');
+        const conversationArea = document.getElementById('conversationArea');
+        const finalReport = document.getElementById('finalReport');
+        const reportContent = document.getElementById('reportContent');
+
+        // ===== TRANSLATION TOGGLES =====
+        toggleTranslationWaiter.addEventListener('click', () => {
+            isTranslationWaiterActive = !isTranslationWaiterActive;
+            const line = conversation[currentLine];
+            if (isTranslationWaiterActive) {
+                waiterTextSpan.textContent = line.waiterTranslation;
+                toggleTranslationWaiter.textContent = "Ver original";
+            } else {
+                waiterTextSpan.textContent = line.waiterText;
+                toggleTranslationWaiter.textContent = "Ver tradução";
+            }
+        });
+
+        toggleTranslationStudent.addEventListener('click', () => {
+            isTranslationStudentActive = !isTranslationStudentActive;
+            const line = conversation[currentLine];
+            if (isTranslationStudentActive) {
+                targetLineSpan.textContent = `"${line.studentTranslation}"`;
+                toggleTranslationStudent.textContent = "Ver original";
+            } else {
+                targetLineSpan.textContent = `"${line.studentTarget}"`;
+                toggleTranslationStudent.textContent = "Ver tradução";
+            }
+        });
+
+        // ===== AUDIO =====
+        listenWaiterBtn.addEventListener('click', () => {
+            speakText(conversation[currentLine].waiterText);
+        });
+
+        listenStudentBtn.addEventListener('click', () => {
+            speakText(conversation[currentLine].studentTarget);
+        });
+
+        // ===== ACCURACY =====
+        function normalizeWords(text) {
+            return text.toLowerCase()
+                .replace(/[^\w\s']/g, '')
+                .replace(/\s+/g, ' ')
+                .trim()
+                .split(/\s+/);
+        }
+
+        function calculateAccuracy(spokenText, targetText) {
+            const spokenWords = normalizeWords(spokenText);
+            const targetWords = normalizeWords(targetText);
+
+            let correctCount = 0;
+            for (let i = 0; i < targetWords.length; i++) {
+                if (i < spokenWords.length && spokenWords[i] === targetWords[i]) {
+                    correctCount++;
+                }
+            }
+
+            const accuracy = Math.round((correctCount / targetWords.length) * 100);
+            return Math.min(100, accuracy);
+        }
+
+        // ===== SWITCH LINE =====
+        window.switchLine = function(index) {
+            if (index >= 0 && index < conversation.length) {
+                conversationArea.classList.remove('hidden');
+                finalReport.classList.add('hidden');
+                currentLine = index;
+                updateUIForLine();
+            }
+        };
+
+        function updateUIForLine() {
+            const line = conversation[currentLine];
+
+            isTranslationWaiterActive = false;
+            isTranslationStudentActive = false;
+            toggleTranslationWaiter.textContent = "Ver tradução";
+            toggleTranslationStudent.textContent = "Ver tradução";
+
+            waiterTextSpan.textContent = line.waiterText;
+            targetLineSpan.textContent = `"${line.studentTarget}"`;
+
+            if (line.studentScore !== null) {
+                displayScoreFeedback(line.studentScore, false);
+            } else {
+                resultArea.style.display = "none";
+                nextBtn.style.display = "none";
+                userSpeechSpan.innerHTML = "—";
+                statusMsg.innerHTML = "Tap the button and speak clearly.";
+            }
+
+            const steps = document.querySelectorAll('.step');
+            steps.forEach((step, idx) => {
+                step.classList.remove('active', 'completed');
+                if (conversation[idx].studentScore !== null) {
+                    step.classList.add('completed');
+                }
+                if (idx === currentLine) {
+                    step.classList.add('active');
+                }
+            });
+
+            lucide.createIcons();
+        }
+
+        function displayScoreFeedback(accuracy, updateScoreArray = true) {
+            scoreDisplay.innerHTML = `${accuracy}%`;
+
+            let message = "";
+            if (accuracy === 100) message = "Perfect! Excellent!";
+            else if (accuracy >= 80) message = "Great job! Very close!";
+            else if (accuracy >= 70) message = "Good! You can continue.";
+            else if (accuracy >= 50) message = "Try again. Listen carefully.";
+            else message = "Practice one more time.";
+
+            feedbackMsg.innerHTML = message;
+            resultArea.style.display = "block";
+
+            if (updateScoreArray) {
+                conversation[currentLine].studentScore = accuracy;
+            }
+
+            nextBtn.style.display = "flex";
+            if (currentLine < conversation.length - 1) {
+                nextBtn.innerHTML = '<i data-lucide="arrow-right"></i> Next';
+            } else {
+                nextBtn.innerHTML = '<i data-lucide="trophy"></i> See Final Report';
+            }
+
+            const steps = document.querySelectorAll('.step');
+            steps[currentLine].classList.add('completed');
+            lucide.createIcons();
+        }
+
+        // ===== SPEECH RECOGNITION =====
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+            statusMsg.innerText = "Browser not supported. Use Chrome or Edge.";
+            startBtn.disabled = true;
+        }
+
+        let recognition = null;
+        if (SpeechRecognition) {
+            recognition = new SpeechRecognition();
+            recognition.lang = 'en-US';
+            recognition.interimResults = false;
+            recognition.continuous = false;
+            recognition.maxAlternatives = 1;
+        }
+
+        if (recognition) {
+            recognition.onstart = function() {
+                statusMsg.innerHTML = "Listening... speak now.";
+                startBtn.innerHTML = '<i data-lucide="radio"></i> Listening...';
+                startBtn.classList.add('listening');
+                lucide.createIcons();
+            };
+
+            recognition.onend = function() {
+                statusMsg.innerHTML = "Done. Tap button to try again.";
+                startBtn.innerHTML = '<i data-lucide="mic"></i> Record answer';
+                startBtn.classList.remove('listening');
+                lucide.createIcons();
+            };
+
+            recognition.onresult = function(event) {
+                const last = event.results.length - 1;
+                const spokenText = event.results[last][0].transcript;
+                userSpeechSpan.innerText = `"${spokenText}"`;
+
+                const targetText = conversation[currentLine].studentTarget;
+                const accuracy = calculateAccuracy(spokenText, targetText);
+                displayScoreFeedback(accuracy, true);
+                showToast('Gravação processada com sucesso!', 'check');
+            };
+
+            recognition.onerror = function(event) {
+                statusMsg.innerHTML = `Error: ${event.error}. Check mic.`;
+                startBtn.innerHTML = '<i data-lucide="mic"></i> Record answer';
+                startBtn.classList.remove('listening');
+                showToast('Ocorreu um erro na captura.', 'alert-triangle');
+                lucide.createIcons();
+            };
+        }
+
+        // ===== START RECORDING =====
+        startBtn.addEventListener('click', () => {
+            if (!recognition) return;
+            userSpeechSpan.innerHTML = "—";
+            resultArea.style.display = "none";
+            nextBtn.style.display = "none";
+            try {
+                recognition.start();
+            } catch (e) {
+                statusMsg.innerHTML = "Issue. Refresh page.";
+            }
+        });
+
+        // ===== NEXT =====
+        nextBtn.addEventListener('click', () => {
+            if (currentLine < conversation.length - 1) {
+                currentLine++;
+                updateUIForLine();
+            } else {
+                showFinalReport();
+            }
+        });
+
+        // ===== FINAL REPORT =====
+        function showFinalReport() {
+            conversationArea.classList.add('hidden');
+            finalReport.classList.remove('hidden');
+
+            let totalScore = 0;
+            let html = '';
+
+            conversation.forEach((line, idx) => {
+                const score = line.studentScore || 0;
+                totalScore += score;
+                const isGood = score >= 70;
+                html += `
+                    <div class="report-line">
+                        <div>
+                            <strong>${idx + 1}. ${line.studentTarget.substring(0, 50)}</strong>
+                            <div class="report-translation">${line.studentTranslation}</div>
+                        </div>
+                        <div class="report-score ${isGood ? 'good' : 'bad'}">${score}%</div>
+                    </div>
+                `;
+            });
+
+            const average = Math.round(totalScore / conversation.length);
+
+            html = `
+                <div class="report-average">
+                    <strong>Average Accuracy</strong>
+                    <div class="avg-score">${average}%</div>
+                    <div class="avg-label">${average >= 70 ? 'Great conversation practice!' : 'Keep practicing!'}</div>
+                </div>
+                ${html}
+            `;
+
+            reportContent.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        // ===== RESTART =====
+        document.getElementById('restartBtn')?.addEventListener('click', () => {
+            conversation.forEach(line => line.studentScore = null);
+            currentLine = 0;
+            conversationArea.classList.remove('hidden');
+            finalReport.classList.add('hidden');
+            updateUIForLine();
+        });
+
+        // ===== INIT =====
+        lucide.createIcons();
+        updateUIForLine();
+    </script>
+
+</body>
+</html>
