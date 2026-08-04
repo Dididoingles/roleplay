@@ -362,23 +362,71 @@
             border-radius: 12px;
             overflow: hidden;
             margin-bottom: 12px;
+            aspect-ratio: 16 / 9;
+            background: #1a1a1a;
         }
 
         .card-image {
             width: 100%;
-            height: 200px;
+            height: 100%;
             background: #1a1a1a;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Loading shimmer effect - using a separate element */
+        .card-image .shimmer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a1a 25%, #2a2a2a 50%, #1a1a1a 75%);
+            background-size: 200% 200%;
+            animation: shimmer 1.5s ease-in-out infinite;
+            border-radius: 12px;
+            pointer-events: none;
+            z-index: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .card-image .shimmer.hidden {
+            opacity: 0;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
         }
 
         .card-image img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.4s ease;
+            transition: transform 0.4s ease, opacity 0.6s ease;
             display: block;
+            position: relative;
+            z-index: 2;
+            opacity: 0;
         }
 
-        .situation-card:hover .card-image img {
+        .card-image img.loaded {
+            opacity: 1;
+        }
+
+        .card-image img:not(.loaded) {
+            filter: blur(8px) scale(1.02);
+        }
+
+        .card-image img.loaded {
+            filter: blur(0) scale(1);
+        }
+
+        .situation-card:hover .card-image img.loaded {
             transform: scale(1.05);
         }
 
@@ -502,8 +550,8 @@
             .situation-card {
                 padding: 12px;
             }
-            .card-image {
-                height: 160px;
+            .card-image-wrapper {
+                aspect-ratio: 16 / 9;
             }
             .controls-bar {
                 padding: 0 0 16px;
@@ -545,8 +593,8 @@
             .header p {
                 font-size: 0.7rem;
             }
-            .card-image {
-                height: 130px;
+            .card-image-wrapper {
+                aspect-ratio: 16 / 9;
             }
             .situation-title {
                 font-size: 0.85rem;
@@ -630,7 +678,8 @@
         <a href="hotel.html" class="situation-card beginner" data-level="beginner" data-title="at the hotel" data-link="hotel">
             <div class="card-image-wrapper">
                 <div class="card-image">
-                    <img src="https://github.com/Dididoingles/roleplay/blob/main/3.png?raw=true" alt="Hotel" loading="lazy">
+                    <div class="shimmer" id="shimmer-hotel"></div>
+                    <img src="https://github.com/Dididoingles/roleplay/blob/main/3.png?raw=true" alt="Hotel" loading="lazy" onload="this.classList.add('loaded'); document.getElementById('shimmer-hotel')?.classList.add('hidden')" onerror="this.classList.add('loaded'); document.getElementById('shimmer-hotel')?.classList.add('hidden')">
                 </div>
                 <span class="difficulty-badge">Iniciante</span>
             </div>
@@ -640,7 +689,8 @@
         <a href="Restaurant.html" class="situation-card beginner" data-level="beginner" data-title="at the restaurant ordering dinner" data-link="restaurant">
             <div class="card-image-wrapper">
                 <div class="card-image">
-                    <img src="https://github.com/Dididoingles/roleplay/blob/main/4.png?raw=true" alt="Restaurant" loading="lazy">
+                    <div class="shimmer" id="shimmer-restaurant"></div>
+                    <img src="https://github.com/Dididoingles/roleplay/blob/main/4.png?raw=true" alt="Restaurant" loading="lazy" onload="this.classList.add('loaded'); document.getElementById('shimmer-restaurant')?.classList.add('hidden')" onerror="this.classList.add('loaded'); document.getElementById('shimmer-restaurant')?.classList.add('hidden')">
                 </div>
                 <span class="difficulty-badge">Iniciante</span>
             </div>
@@ -650,7 +700,8 @@
         <a href="Airport.html" class="situation-card intermediate" data-level="intermediate" data-title="airport checking baggage check-in flight" data-link="airport">
             <div class="card-image-wrapper">
                 <div class="card-image">
-                    <img src="https://github.com/Dididoingles/roleplay/blob/main/5.png?raw=true" alt="Airport" loading="lazy">
+                    <div class="shimmer" id="shimmer-airport"></div>
+                    <img src="https://github.com/Dididoingles/roleplay/blob/main/5.png?raw=true" alt="Airport" loading="lazy" onload="this.classList.add('loaded'); document.getElementById('shimmer-airport')?.classList.add('hidden')" onerror="this.classList.add('loaded'); document.getElementById('shimmer-airport')?.classList.add('hidden')">
                 </div>
                 <span class="difficulty-badge">Intermediário</span>
             </div>
@@ -660,7 +711,8 @@
         <a href="directions.html" class="situation-card beginner" data-level="beginner" data-title="asking directions street map find location" data-link="directions">
             <div class="card-image-wrapper">
                 <div class="card-image">
-                    <img src="https://github.com/Dididoingles/roleplay/blob/main/6.png?raw=true" alt="Directions" loading="lazy">
+                    <div class="shimmer" id="shimmer-directions"></div>
+                    <img src="https://github.com/Dididoingles/roleplay/blob/main/6.png?raw=true" alt="Directions" loading="lazy" onload="this.classList.add('loaded'); document.getElementById('shimmer-directions')?.classList.add('hidden')" onerror="this.classList.add('loaded'); document.getElementById('shimmer-directions')?.classList.add('hidden')">
                 </div>
                 <span class="difficulty-badge">Iniciante</span>
             </div>
@@ -670,7 +722,8 @@
         <a href="Shopping.html" class="situation-card intermediate" data-level="intermediate" data-title="clothes shopping size discount store buy" data-link="shopping">
             <div class="card-image-wrapper">
                 <div class="card-image">
-                    <img src="https://github.com/Dididoingles/roleplay/blob/main/7.png?raw=true" alt="Shopping" loading="lazy">
+                    <div class="shimmer" id="shimmer-shopping"></div>
+                    <img src="https://github.com/Dididoingles/roleplay/blob/main/7.png?raw=true" alt="Shopping" loading="lazy" onload="this.classList.add('loaded'); document.getElementById('shimmer-shopping')?.classList.add('hidden')" onerror="this.classList.add('loaded'); document.getElementById('shimmer-shopping')?.classList.add('hidden')">
                 </div>
                 <span class="difficulty-badge">Intermediário</span>
             </div>
@@ -680,7 +733,8 @@
         <a href="Jobinterview.html" class="situation-card advanced" data-level="advanced" data-title="job interview professional english questions resume" data-link="interview">
             <div class="card-image-wrapper">
                 <div class="card-image">
-                    <img src="https://github.com/Dididoingles/roleplay/blob/main/8.png?raw=true" alt="Job Interview" loading="lazy">
+                    <div class="shimmer" id="shimmer-interview"></div>
+                    <img src="https://github.com/Dididoingles/roleplay/blob/main/8.png?raw=true" alt="Job Interview" loading="lazy" onload="this.classList.add('loaded'); document.getElementById('shimmer-interview')?.classList.add('hidden')" onerror="this.classList.add('loaded'); document.getElementById('shimmer-interview')?.classList.add('hidden')">
                 </div>
                 <span class="difficulty-badge">Avançado</span>
             </div>
@@ -709,13 +763,24 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
+        // Hide skeleton and show content
         setTimeout(function() {
             document.getElementById('skeletonWrapper').style.display = 'none';
             document.getElementById('mainContent').classList.add('visible');
             lucide.createIcons();
         }, 800);
+
+        // Handle any images that might have loaded before the onload attribute fired
+        document.querySelectorAll('.card-image img').forEach(img => {
+            if (img.complete && img.naturalHeight > 0) {
+                img.classList.add('loaded');
+                const shimmer = img.closest('.card-image').querySelector('.shimmer');
+                if (shimmer) shimmer.classList.add('hidden');
+            }
+        });
     });
 
+    // Search and filter functionality
     const searchInput = document.getElementById('searchInput');
     const filterButtons = document.querySelectorAll('.filter-btn');
     const situationCards = document.querySelectorAll('.situation-card');
