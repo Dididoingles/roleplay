@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>Role-Play: Select Your Situation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c20000;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a30000;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #000000;
+            min-height: 100vh;
+            margin: 0;
+            padding: 16px;
+            position: relative;
+            opacity: 0;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        body {
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                url('wallpaper.png');
+            background-size: cover;
+            background-position: center;
+            background-color: #0a0a0a;
+            background-attachment: fixed;
+            transition: background-image 0.5s ease-in-out;
+            image-rendering: auto;
+        }
+
+        /* Skeleton Loading */
+        .skeleton-wrapper {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skeleton-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        @media (min-width: 640px) {
+            .skeleton-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .skeleton-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .skeleton-card {
+            background: #0a0a0a;
+            border: 1px solid #1a1a1a;
+            border-radius: 20px;
+            padding: 16px;
+            min-height: 280px;
+            animation: pulse 1.5s ease-in-out infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .skeleton-card .skeleton-image {
+            width: 100%;
+            height: 200px;
+            background: #1a1a1a;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .skeleton-card .skeleton-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 80px;
+            height: 24px;
+            background: #2a2a2a;
+            border-radius: 20px;
+        }
+
+        .skeleton-card .skeleton-title {
+            width: 70%;
+            height: 16px;
+            background: #1a1a1a;
+            border-radius: 6px;
+            margin-top: 8px;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.4;
+            }
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        .main-content {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            display: none;
+        }
+
+        .main-content.visible {
+            display: block;
+        }
+
+        .header {
+            text-align: center;
+            padding: 24px 0 32px;
+            color: white;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+        }
+
+        .header p {
+            margin: 8px 0 0;
+            opacity: 0.7;
+            font-weight: 400;
+            font-size: 0.95rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #9ca3af;
+        }
+
+        .controls-bar {
+            padding: 0 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        @media (min-width: 768px) {
+            .controls-bar {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0 0 24px;
+            }
+        }
+
+        .search-container {
+            position: relative;
+            flex: 1;
+            max-width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .search-container {
+                max-width: 340px;
+            }
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 18px 12px 44px;
+            border: 2px solid #1a1a1a;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            color: #ffffff;
+            background: #141414;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-input::placeholder {
+            color: #6b7280;
+        }
+
+        .search-input:hover {
+            border-color: #c20000;
+            background: #1a1a1a;
+        }
+
+        .search-input:focus {
+            border-color: #c20000;
+            background: #1a1a1a;
+            box-shadow: 0 0 20px rgba(194, 0, 0, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6b7280;
+            pointer-events: none;
+            width: 18px;
+            height: 18px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .filter-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-btn {
+            background: #141414;
+            color: #9ca3af;
+            border: 1px solid #1a1a1a;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-family: 'Poppins', sans-serif;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 480px) {
+            .filter-btn {
+                padding: 6px 12px;
+                font-size: 0.65rem;
+            }
+        }
+
+        .filter-btn:hover {
+            background: #1a1a1a;
+            color: #ffffff;
+            border-color: #c20000;
+        }
+
+        .filter-btn.active {
+            background: #c20000;
+            color: white;
+            border-color: #c20000;
+            box-shadow: 0 4px 16px rgba(194, 0, 0, 0.3);
+        }
+
+        .situations-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        @media (min-width: 640px) {
+            .situations-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .situations-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .situation-card {
+            background: #0a0a0a;
+            border: 1px solid #1a1a1a;
+            border-radius: 20px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .situation-card:hover {
+            border-color: #c20000;
+            transform: translateY(-6px);
+            box-shadow: 0 0 30px rgba(194, 0, 0, 0.3), 0 0 60px rgba(194, 0, 0, 0.15), 0 16px 32px rgba(0, 0, 0, 0.3);
+            background: #141414;
+        }
+
+        .situation-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .situation-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #1a1a1a;
+            transition: background-color 0.3s ease;
+            z-index: 1;
+        }
+
+        .situation-card.beginner::before { background: #ff4040; }
+        .situation-card.intermediate::before { background: #ff809c; }
+        .situation-card.advanced::before { background: #f8bbd0; }
+
+        .card-image-wrapper {
+            position: relative;
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            background: #1a1a1a;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+            display: block;
+        }
+
+        .situation-card:hover .card-image img {
+            transform: scale(1.05);
+        }
+
+        .difficulty-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 20px;
+            letter-spacing: 0.8px;
+            z-index: 10;
+            backdrop-filter: blur(4px);
+        }
+
+        .beginner .difficulty-badge {
+            background: rgba(255, 64, 129, 0.85);
+            color: #ffffff;
+            border: 1px solid rgba(255, 64, 129, 0.3);
+        }
+
+        .intermediate .difficulty-badge {
+            background: rgba(255, 128, 171, 0.85);
+            color: #ffffff;
+            border: 1px solid rgba(255, 128, 171, 0.3);
+        }
+
+        .advanced .difficulty-badge {
+            background: rgba(248, 187, 208, 0.85);
+            color: #1a1a1a;
+            border: 1px solid rgba(248, 187, 208, 0.3);
+        }
+
+        .situation-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-align: center;
+            padding: 8px 4px;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6b7280;
+            display: none;
+        }
+
+        .empty-state svg {
+            color: #1a1a1a;
+            margin-bottom: 16px;
+        }
+
+        .empty-state p {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #9ca3af;
+        }
+
+        .whatsapp-container {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            margin: 8px 0 12px;
+        }
+
+        .whatsapp-link {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 30px;
+            border: 1px solid transparent;
+        }
+
+        .whatsapp-link:hover,
+        .whatsapp-link:active {
+            color: #ff4069;
+            border-color: rgba(255, 64, 129, 0.2);
+        }
+
+        .footer-divider {
+            border: none;
+            border-top: 1px solid #1a1a1a;
+            margin: 16px 0 12px;
+        }
+
+        .footer-note {
+            font-size: 0.7rem;
+            color: #4b5563;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 12px;
+            }
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            .header {
+                padding: 16px 0 20px;
+            }
+            .situation-card {
+                padding: 12px;
+            }
+            .card-image {
+                height: 160px;
+            }
+            .controls-bar {
+                padding: 0 0 16px;
+                gap: 12px;
+            }
+            .search-input {
+                padding: 10px 14px 10px 38px;
+                font-size: 0.8rem;
+            }
+            .search-icon {
+                left: 12px;
+                width: 16px;
+                height: 16px;
+            }
+            .filter-tabs {
+                gap: 6px;
+            }
+            .situation-title {
+                font-size: 0.95rem;
+                padding: 6px 4px;
+            }
+            .difficulty-badge {
+                font-size: 0.55rem;
+                padding: 3px 10px;
+                top: 8px;
+                right: 8px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .filter-btn {
+                padding: 4px 10px;
+                font-size: 0.6rem;
+            }
+            .header h1 {
+                font-size: 1.2rem;
+                gap: 8px;
+            }
+            .header p {
+                font-size: 0.7rem;
+            }
+            .card-image {
+                height: 130px;
+            }
+            .situation-title {
+                font-size: 0.85rem;
+                padding: 4px 4px;
+            }
+            .difficulty-badge {
+                font-size: 0.5rem;
+                padding: 2px 8px;
+                top: 6px;
+                right: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Skeleton Loading -->
+<div class="skeleton-wrapper" id="skeletonWrapper">
+    <div class="skeleton-grid">
+        <div class="skeleton-card">
+            <div class="skeleton-image">
+                <div class="skeleton-badge"></div>
+            </div>
+            <div class="skeleton-title"></div>
+        </div>
+        <div class="skeleton-card">
+            <div class="skeleton-image">
+                <div class="skeleton-badge"></div>
+            </div>
+            <div class="skeleton-title"></div>
+        </div>
+        <div class="skeleton-card">
+            <div class="skeleton-image">
+                <div class="skeleton-badge"></div>
+            </div>
+            <div class="skeleton-title"></div>
+        </div>
+        <div class="skeleton-card">
+            <div class="skeleton-image">
+                <div class="skeleton-badge"></div>
+            </div>
+            <div class="skeleton-title"></div>
+        </div>
+        <div class="skeleton-card">
+            <div class="skeleton-image">
+                <div class="skeleton-badge"></div>
+            </div>
+            <div class="skeleton-title"></div>
+        </div>
+        <div class="skeleton-card">
+            <div class="skeleton-image">
+                <div class="skeleton-badge"></div>
+            </div>
+            <div class="skeleton-title"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="main-content" id="mainContent">
+    <div class="header">
+        <h1>English Role-Play</h1>
+        <p>Escolha uma situação da vida real para praticar sua conversação, treinar sua pronúncia e ganhar confiança!</p>
+    </div>
+
+    <div class="controls-bar">
+        <div class="search-container">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" id="searchInput" class="search-input" placeholder="Pesquisar situação...">
+        </div>
+        <div class="filter-tabs" id="filterTabs">
+            <button class="filter-btn active" data-filter="all">Todas</button>
+            <button class="filter-btn" data-filter="beginner">Iniciante</button>
+            <button class="filter-btn" data-filter="intermediate">Intermediário</button>
+            <button class="filter-btn" data-filter="advanced">Avançado</button>
+        </div>
+    </div>
+
+    <div class="situations-grid" id="situationsGrid">
+
+        <a href="hotel.html" class="situation-card beginner" data-level="beginner" data-title="at the hotel" data-link="hotel">
+            <div class="card-image-wrapper">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&h=300&fit=crop&crop=center" alt="Hotel" loading="lazy">
+                </div>
+                <span class="difficulty-badge">Iniciante</span>
+            </div>
+            <h3 class="situation-title">At the Hotel</h3>
+        </a>
+
+        <a href="Restaurant.html" class="situation-card beginner" data-level="beginner" data-title="at the restaurant ordering dinner" data-link="restaurant">
+            <div class="card-image-wrapper">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&h=300&fit=crop&crop=center" alt="Restaurant" loading="lazy">
+                </div>
+                <span class="difficulty-badge">Iniciante</span>
+            </div>
+            <h3 class="situation-title">At the Restaurant</h3>
+        </a>
+
+        <a href="Airport.html" class="situation-card intermediate" data-level="intermediate" data-title="airport checking baggage check-in flight" data-link="airport">
+            <div class="card-image-wrapper">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=400&h=300&fit=crop&crop=center" alt="Airport" loading="lazy">
+                </div>
+                <span class="difficulty-badge">Intermediário</span>
+            </div>
+            <h3 class="situation-title">At the Airport</h3>
+        </a>
+
+        <a href="directions.html" class="situation-card beginner" data-level="beginner" data-title="asking directions street map find location" data-link="directions">
+            <div class="card-image-wrapper">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=400&h=300&fit=crop&crop=center" alt="Directions" loading="lazy">
+                </div>
+                <span class="difficulty-badge">Iniciante</span>
+            </div>
+            <h3 class="situation-title">Asking Directions</h3>
+        </a>
+
+        <a href="Shopping.html" class="situation-card intermediate" data-level="intermediate" data-title="clothes shopping size discount store buy" data-link="shopping">
+            <div class="card-image-wrapper">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=300&fit=crop&crop=center" alt="Shopping" loading="lazy">
+                </div>
+                <span class="difficulty-badge">Intermediário</span>
+            </div>
+            <h3 class="situation-title">Shopping Clothes</h3>
+        </a>
+
+        <a href="Jobinterview.html" class="situation-card advanced" data-level="advanced" data-title="job interview professional english questions resume" data-link="interview">
+            <div class="card-image-wrapper">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&h=300&fit=crop&crop=center" alt="Job Interview" loading="lazy">
+                </div>
+                <span class="difficulty-badge">Avançado</span>
+            </div>
+            <h3 class="situation-title">Job Interview</h3>
+        </a>
+
+    </div>
+
+    <div class="empty-state" id="emptyState">
+        <i data-lucide="frown" style="width: 48px; height: 48px;"></i>
+        <p>Nenhuma situação encontrada com este termo ou filtro.</p>
+    </div>
+
+    <div class="whatsapp-container">
+        <a href="https://wa.me/5516993272278" target="_blank" class="whatsapp-link">
+            <i data-lucide="phone"></i>
+            Quero ser aluno da Di
+        </a>
+    </div>
+
+    <hr class="footer-divider">
+    <div class="footer-note">
+        <i data-lucide="info"></i> Desenvolvido por @dicarvalho.prof. 2026
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(function() {
+            document.getElementById('skeletonWrapper').style.display = 'none';
+            document.getElementById('mainContent').classList.add('visible');
+            lucide.createIcons();
+        }, 800);
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const situationCards = document.querySelectorAll('.situation-card');
+    const emptyState = document.getElementById('emptyState');
+
+    let currentFilter = 'all';
+    let currentSearchTerm = '';
+
+    function applyFilters() {
+        let visibleCount = 0;
+
+        situationCards.forEach(card => {
+            const cardLevel = card.getAttribute('data-level');
+            const cardContent = card.innerText.toLowerCase();
+
+            const matchesFilter = (currentFilter === 'all' || cardLevel === currentFilter);
+            const matchesSearch = cardContent.includes(currentSearchTerm);
+
+            if (matchesFilter && matchesSearch) {
+                card.style.display = 'flex';
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        if (visibleCount === 0) {
+            emptyState.style.display = 'block';
+        } else {
+            emptyState.style.display = 'none';
+        }
+    }
+
+    searchInput.addEventListener('input', (e) => {
+        currentSearchTerm = e.target.value.toLowerCase().trim();
+        applyFilters();
+    });
+
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            filterButtons.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            currentFilter = this.getAttribute('data-filter');
+            applyFilters();
+        });
+    });
+</script>
+</body>
+</html>
